@@ -5,12 +5,12 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // Read token from environment variable (DO NOT hardcode)
+        // Load token from environment variable (safe for GitHub + VPS)
         String token = System.getenv("DISCORD_TOKEN");
 
-        if (token == null || token.isEmpty()) {
-            System.out.println("ERROR: DISCORD_TOKEN is not set!");
-            System.out.println("Set it using:");
+        if (token == null || token.isBlank()) {
+            System.out.println("ERROR: DISCORD_TOKEN is not set.");
+            System.out.println("Set it on your VPS with:");
             System.out.println("export DISCORD_TOKEN=your_token_here");
             return;
         }
@@ -27,9 +27,10 @@ public class Main {
                     )
                     .build();
 
-            System.out.println("Bot is starting...");
+            System.out.println("Bot started successfully.");
 
         } catch (Exception e) {
+            System.out.println("Failed to start bot:");
             e.printStackTrace();
         }
     }
