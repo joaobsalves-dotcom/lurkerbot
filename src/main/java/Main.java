@@ -7,7 +7,7 @@ public class Main {
 
         // Load token from environment variable (safe for GitHub + VPS)
         String token = System.getenv("DISCORD_TOKEN");
-
+        JDABuilder aDefault = JDABuilder.createDefault(token);
         if (token == null || token.isBlank()) {
             System.out.println("ERROR: DISCORD_TOKEN is not set.");
             System.out.println("Set it on your VPS with:");
@@ -16,7 +16,7 @@ public class Main {
         }
 
         try {
-            JDABuilder.createDefault(token)
+            aDefault
                     .enableIntents(
                             GatewayIntent.GUILD_MEMBERS,
                             GatewayIntent.GUILD_MESSAGES,
